@@ -1,0 +1,7 @@
+[theme]
+primaryColor = "#1E4D8C"
+textColor = "#0d1b2a"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
