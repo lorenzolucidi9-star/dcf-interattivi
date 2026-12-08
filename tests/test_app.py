@@ -21,6 +21,13 @@ def test_high_price_vs_low_value_is_premium():
     assert float(at.metric[1].value.replace(",", ".")) < 9.625
     assert at.metric[2].value.startswith("+") and at.metric[2].delta == "premio"
 
+def test_switch_to_ferrari():
+    at = run(); at.radio(key="company").set_value("ferrari").run()
+    assert not at.exception
+    v = [m.value for m in at.metric]
+    assert v[0] == "315,00" and v[1] == "193,70" and at.metric[2].delta == "premio"
+    assert len(at.slider) == 5
+
 def test_english_and_reset():
     at = run(); at.radio(key="lang").set_value("en").run()
     assert not at.exception and at.metric[1].value == "10.48"
